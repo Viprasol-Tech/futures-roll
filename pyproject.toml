@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "futures-roll"
+version = "0.1.0"
+description = "Stitch single futures contracts into one continuous, back-adjusted price series. Volume, open interest or calendar rolls, no look-ahead, and a log of every roll. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Viprasol Tech Private Limited", email = "support@viprasol.com" }]
+keywords = [
+    "futures",
+    "continuous-contract",
+    "continuous-futures",
+    "back-adjusted",
+    "rollover",
+    "backtesting",
+    "market-data",
+    "quant",
+    "trading",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.5,<0.16",
+    "mypy>=1.10",
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Viprasol-Tech/futures-roll"
+Repository = "https://github.com/Viprasol-Tech/futures-roll"
+Issues = "https://github.com/Viprasol-Tech/futures-roll/issues"
+Website = "https://viprasol.com"
+
+[project.scripts]
+futures-roll = "futures_roll.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/futures_roll"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["src"]
